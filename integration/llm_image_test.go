@@ -27,6 +27,7 @@ func runVisionTextModel(t *testing.T, model string) {
 
 	requireCapability(ctx, t, client, model, "vision")
 	pullOrSkip(ctx, t, client, model)
+	skipIfModelTooLargeForVRAM(ctx, t, client, model)
 
 	image, err := base64.StdEncoding.DecodeString(imageEncoding)
 	if err != nil {

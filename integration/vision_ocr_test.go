@@ -39,6 +39,7 @@ func runVisionOCRDocument(t *testing.T, model string) {
 
 	requireCapability(ctx, t, client, model, "vision")
 	pullOrSkip(ctx, t, client, model)
+	skipIfModelTooLargeForVRAM(ctx, t, client, model)
 
 	document, err := visionOCRDocument()
 	if err != nil {
